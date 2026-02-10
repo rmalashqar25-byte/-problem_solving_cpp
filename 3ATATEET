@@ -1,0 +1,86 @@
+/*                           (********THE PROBLEM*********)
+ 3AT3EET 
+ has a strange hobby: he loves shooing away pigeons. Today, he decided to practice his hobby in an infinite tower.
+
+His friend, The_OG_Kashish
+, resides on the k−th
+ floor of this tower. 3AT3EET
+ starts at the ground floor (floor 0
+) and wants to reach The_OG_Kashish
+'s floor to join him in shooing the pigeons.
+
+The tower is equipped with a very peculiar elevator. It has only two buttons:
+
+UP
+: Moves the elevator exactly x
+ floors up (adds x
+ to the current floor).
+
+DOWN
+: Moves the elevator exactly 1
+ floor down (subtracts 1
+ from the current floor).
+
+Note that since the tower is infinite, the floor number can go arbitrarily high, but it cannot go below zero.
+
+Your task is to determine the minimum number of button presses required for 3AT3EET
+ to go from floor 0
+ to floor k
+.
+
+Input
+The first line contains a single integer t
+ (1≤t≤104
+) — the number of test cases.
+
+The only line of each test case contains two integers x
+ and k
+ (1≤x,k≤109
+) — the number of floors the elevator moves up, and the target floor where The_OG_Kashish
+ lives.
+
+Output
+For each test case, print a single integer — the minimum number of button presses required to reach floor */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int t;
+  cin>>t;
+  while(t--){
+      long long x,k;
+      cin>>x>>k;
+      long long  UP=k/x;//How many times did the elevator go up
+      if(UP*x==k) 
+           //If it is the floor on which a bird is located, then nothing remains between it and the initial ascending number
+      cout<<k/x<<endl;
+      else {
+          long long s =k-UP*x;//s=The difference between the floor on which the bathroom is located and the floor on which the elevator takes us out is according to x
+          long long  h =x-s;// h=The difference between the actual number of floors that the elevator takes and the floor inside is a number x
+          long long g=(1+(k/x))+h;//g=We count the number of complete floors and increase it to 1 until it goes up and then increases, then we remove from it the floors that we lowered.
+          cout<<g<<endl;
+      }
+  }
+    
+    return 0;
+}
